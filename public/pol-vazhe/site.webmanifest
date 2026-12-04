@@ -1,0 +1,51 @@
+{
+  "name": "پل‌واژه",
+  "short_name": "پل‌واژه",
+  "description": "بازی کلمات فارسی و معمای واژه‌ای اندروید با مسیرسازی واژه‌ها، چالش روزانه و حال‌وهوای شاهنامه.",
+  "lang": "fa-IR",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d2226",
+  "theme_color": "#0d2226",
+  "categories": ["games", "education", "entertainment"],
+  "icons": [
+    {
+      "src": "assets/icons/tab-icon-32.webp",
+      "sizes": "32x32",
+      "type": "image/webp"
+    },
+    {
+      "src": "assets/icons/tab-icon.webp",
+      "sizes": "192x192",
+      "type": "image/webp"
+    },
+    {
+      "src": "assets/icons/app_icon.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/images/hero-image.webp",
+      "sizes": "941x1672",
+      "type": "image/webp",
+      "label": "صفحه اصلی پل‌واژه"
+    },
+    {
+      "src": "assets/images/level_screen.webp",
+      "sizes": "941x1672",
+      "type": "image/webp",
+      "label": "مرحله اصلی بازی"
+    },
+    {
+      "src": "assets/images/daily_challenge.webp",
+      "sizes": "941x1672",
+      "type": "image/webp",
+      "label": "چالش روزانه پل‌واژه"
+    }
+  ]
+}

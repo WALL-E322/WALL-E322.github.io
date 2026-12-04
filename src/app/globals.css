@@ -1,26 +1,164 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Tokens from style.md (Pol Vazhe AppPalette). */
+@theme {
+  --color-teal: #147e82;
+  --color-teal-light: #42b9b8;
+  --color-teal-dark: #0d575c;
+  --color-gold: #e7c568;
+  --color-gold-deep: #9a7418;
+  --color-amber: #e9b949;
+
+  --color-bg: #f7f0e2;
+  --color-surface-0: #fff7e8;
+  --color-surface-1: #f7ebcf;
+  --color-surface-2: #ede0be;
+
+  --color-ink: #0f2c2e;
+  --color-ink-mid: #3a5654;
+  --color-ink-muted: #6b8280;
+  --color-ink-faint: #b2c4c2;
+
+  --color-outline: rgb(169 120 50 / 0.31);
+  --color-outline-soft: rgb(169 120 50 / 0.13);
+
+  --color-night-0: #021d23;
+  --color-night-1: #073f46;
+  --color-night-2: #126e75;
+
+  /* seven-khan accents */
+  --color-k1: #9a7418;
+  --color-k2: #996a43;
+  --color-k3: #9e3f3f;
+  --color-k4: #4e527b;
+  --color-k5: #416d55;
+  --color-k6: #7a4e8a;
+  --color-k7: #6b8da4;
+
+  --radius-tile: 20px;
+  --radius-card: 28px;
+  --radius-modal: 36px;
+
+  --shadow-card: 0 4px 16px rgb(15 44 46 / 0.06), 0 1px 4px rgb(15 44 46 / 0.03);
+  --shadow-elevated: 0 8px 24px rgb(15 44 46 / 0.12), 0 2px 6px rgb(15 44 46 / 0.04);
+  --shadow-tile: 0 2px 0 rgb(154 116 24 / 0.18), 0 3px 6px rgb(15 44 46 / 0.08);
+  --shadow-glow: 0 4px 16px rgb(20 126 130 / 0.28);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html { scroll-behavior: smooth; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-site);
+  line-height: 1.6;
+}
+html[lang="en"] { --font-site: "Comic Sans MS", "Comic Sans", var(--font-comic-neue), cursive; }
+html[lang="fa"] { --font-site: var(--font-vazirmatn), Tahoma, sans-serif; line-height: 1.75; }
+h1, h2, h3 { line-height: 1.15; }
+
+/* Reusable pieces, in the components layer so Tailwind utilities can override them */
+@layer components {
+.card {
+  background: linear-gradient(to bottom left, #fffcf4, var(--color-surface-0));
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+.glass {
+  background: rgb(255 247 232 / 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-card);
+}
+.tile {
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-tile);
+  border: 1.5px solid rgb(154 116 24 / 0.34);
+  background: linear-gradient(#ffffff, #fff3d6);
+  box-shadow: var(--shadow-tile);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+.tile-active {
+  border: 2px solid var(--color-teal);
+  background: linear-gradient(rgb(20 126 130 / 0.15), rgb(20 126 130 / 0.06));
+  color: var(--color-teal);
+  box-shadow: var(--shadow-tile), var(--shadow-glow);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1.25rem;
+  border-radius: 20px;
+  font-weight: 700;
+  transition: transform 150ms, background 150ms;
+}
+.btn-primary { background: var(--color-teal); color: white; }
+.btn-primary:hover { background: var(--color-teal-dark); }
+.btn-secondary { border: 1.5px solid rgb(20 126 130 / 0.5); color: var(--color-teal); }
+.btn-secondary:hover { background: rgb(20 126 130 / 0.08); }
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-outline);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+/* thin illuminated rule with a jewel in the middle */
+.gold-rule {
+  height: 12px;
+  background:
+    radial-gradient(circle, #b23a3a 0 3px, var(--color-gold) 3px 5px, transparent 5.5px) center / 12px 12px no-repeat,
+    linear-gradient(to right, transparent, var(--color-gold) 20%, var(--color-gold) 80%, transparent) center / 100% 1.5px no-repeat;
+}
+
+}
+
+:focus-visible { outline: 2px solid var(--color-teal); outline-offset: 3px; border-radius: 8px; }
+
+/* The accept animation from the game: 1 → 1.13 → 1, staggered per tile. */
+@keyframes accept {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.13); }
+  100% { transform: scale(1); }
+}
+.accept { animation: accept 210ms cubic-bezier(0.33, 1, 0.68, 1) both; }
+/* a path step arriving: slides in from the line and settles */
+@keyframes step-in { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * -24px)) scale(0.97); } to { opacity: 1; transform: none; } }
+.step-in { animation: step-in 450ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+[dir="rtl"] .step-in { --dir: -1; }
+/* a letter being deleted: it shrinks and fades before it is removed */
+@keyframes vanish { to { transform: scale(0.6) translateY(-6px); opacity: 0.35; } }
+.vanish { animation: vanish 700ms ease-in both; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+/* page-load entrance; stagger with an inline animation-delay */
+.enter { animation: rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Scroll reveal, CSS only. Animates `transform`, which composes with Tailwind's hover `translate`,
+   so card hover lifts still work. Browsers without view timelines just show the content. */
+@supports (animation-timeline: view()) {
+  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+}
+
+/* slow drift on the hero art */
+@keyframes drift { from { transform: scale(1); } to { transform: scale(1.08) translateX(-1.5%); } }
+.drift { animation: drift 28s ease-in-out infinite alternate; }
+
+/* the play button breathes a gold halo */
+@keyframes glow { 0%, 100% { box-shadow: 0 0 0 0 rgb(231 197 104 / 0.7); } 60% { box-shadow: 0 0 0 12px rgb(231 197 104 / 0); } }
+.glow { animation: glow 2.4s ease-out infinite; }
+
+html[data-intro-seen] #intro { display: none; }
+
+dialog::backdrop { background: rgb(2 29 35 / 0.7); backdrop-filter: blur(3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

@@ -1,0 +1,33 @@
+/* Portfolio embed overrides (this copy only): the demo scrolls inside the iframe,
+   and the level list stays a side bar at every width instead of moving on top. */
+body.demo-game-page { height: auto; overflow-x: hidden; overflow-y: auto; }
+.demo-game-main,
+.demo-game-arena,
+.demo-game-stage { height: auto; min-height: 100svh; }
+.demo-game-page .demo-game-board { align-items: start; }
+
+@media (max-width: 980px) {
+  .demo-game-page .demo-game-board {
+    grid-template-columns: minmax(140px, 190px) minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .demo-game-page .demo-levels { grid-template-rows: auto 1fr; }
+  .demo-game-page .demo-level-list {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .demo-game-stage { justify-content: flex-start; }
+  .demo-game-page .demo-game-board {
+    max-height: none;
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 6px;
+  }
+  .demo-game-page .demo-levels-head { justify-content: center; padding: 7px 2px; font-size: 0.62rem; }
+  .demo-game-page .demo-levels-head span { display: none; }
+  .demo-game-page .demo-level-list { grid-template-columns: 1fr; padding: 4px; }
+  .demo-game-page .demo-level-button { min-height: 36px; }
+}

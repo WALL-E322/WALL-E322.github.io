@@ -1,0 +1,218 @@
+const en = {
+  meta: {
+    title: "Omid Omidian · AI Product Engineer",
+    description:
+      "AI Product Engineer who turns messy business processes into production software: LLM agents, operations platforms and data pipelines.",
+  },
+  nav: { home: "Home", about: "About", skills: "Skills", projects: "Projects", contact: "Contact", switchLang: "فارسی", menu: "Main navigation" },
+  footer: "Built with Next.js · art from my game Pol Vazhe",
+  // words the floating background tiles gather into
+  bgWords: ["DATA", "GAME", "BRIDGE", "AGENT", "CODE", "WORD", "BUILD", "SHIP", "LEARN", "OMID"],
+  bgAlphabet: "ABCDEFGHIKLMNOPRSTUW",
+
+  home: {
+    eyebrow: "AI Product Engineer",
+    name: "Omid Omidian",
+    tagline:
+      "I turn messy business processes into production software: LLM agents, operations platforms and data pipelines that real staff and customers use every day.",
+    ctaProjects: "See my projects",
+    ctaContact: "Get in touch",
+    bridgeLabel: "Every product is a bridge, one valid step at a time",
+    ladder: ["DATA", "DATE", "GATE", "GAME"],
+    stats: [
+      { value: "10", label: "production services shipped in 2026" },
+      { value: "36k", label: "lines of code" },
+      { value: "300+", label: "automated tests" },
+      { value: "12M", label: "records a day through my pipelines" },
+    ],
+    featured: "Featured work",
+    allProjects: "All projects →",
+    play: "Play Pol Vazhe",
+    skip: "Skip intro",
+  },
+
+  about: {
+    title: "About me",
+    intro: [
+      "I'm a Computer Engineering graduate of the University of Tehran (ranked 137th nationwide out of 148,429 in the entrance exam). I build AI products end to end: from sitting with the business owner, to the database schema, to the chat widget a customer opens on their phone.",
+      "In the last three months I designed, built and deployed ten production services for two retail companies: AI support agents, a warehouse/CRM/accounting platform, AI price intelligence and Telegram automation, all running on one small server that I operate.",
+    ],
+    journeyTitle: "My path",
+    walk: "Walk the whole path ▶",
+    journey: [
+      { period: "2021 – 2022", title: "Blockchain Researcher · Candelous", text: "Consensus mechanisms, smart contracts, tokenomics and structured research reports for decision makers." },
+      { period: "2022 – 2023", title: "Software Engineer (Angular) · FD Eshragh", text: "A government financial app: reactive forms, multi-step workflows, REST integration, Agile with Jira and GitLab." },
+      { period: "2022 – 2025", title: "Freelance Web Developer", text: "E-commerce sites such as 2015.ir and dastanerangi.com, with custom admin panels." },
+      { period: "2023 – 2025", title: "English Instructor · Iran-Europe Institute", text: "General and academic English during military service. IELTS Academic 8.0." },
+      { period: "2025 – 2026", title: "AI Engineer · Bade Saba", text: "Knowledge retrieval over 6,000+ documents, self-hosted LLMs, agentic HR workflows, PySpark pipelines on 7–12M records a day." },
+      { period: "2026", title: "AI Product Engineer · Iran Printer & Connection Holding", text: "10 production services, ~36k lines, 300+ tests, from first conversation to deployment." },
+      { period: "2026", title: "AI Product Builder Bootcamp · StarCoach", text: "Sharpening product thinking, spec-driven development and shipping with AI agents." },
+    ],
+    interestsTitle: "What I care about",
+    interests: [
+      "LLM agents that admit what they don't know",
+      "Persian-first, right-to-left, mobile-first UX",
+      "Turning spreadsheets and chat threads into real systems",
+      "Small, boring, reliable infrastructure",
+      "Word games: I designed and shipped one",
+    ],
+    educationTitle: "Education & certificates",
+    education: [
+      { title: "B.Sc. Computer Engineering", org: "University of Tehran" },
+      { title: "Supervised Machine Learning", org: "Stanford Online · Coursera" },
+      { title: "Advanced Learning Algorithms", org: "Stanford Online · Coursera" },
+      { title: "Unsupervised Learning", org: "Stanford Online · Coursera" },
+      { title: "IELTS Academic 8.0", org: "L 9.0 · R 8.5 · W 7.0 · S 7.0" },
+    ],
+    cv: "Download CV (PDF)",
+    portraitAlt: "Portrait of Omid Omidian",
+  },
+
+  skills: {
+    title: "Skills",
+    intro: "The tools I reach for, grouped by the job they do. Every one of them is running in production somewhere.",
+    groups: [
+      { id: "ai", name: "AI & LLM", items: ["LLM agents & tool use", "RAG / knowledge retrieval", "Prompt engineering", "OpenRouter", "Ollama", "LangChain", "Qdrant", "Embedding models", "LLM benchmarking"] },
+      { id: "backend", name: "Backend", items: ["Python", "FastAPI", "Flask", "PostgreSQL", "MongoDB", "REST API design", "SQL migrations"] },
+      { id: "frontend", name: "Frontend & mobile", items: ["TypeScript", "React", "Next.js", "Vite", "Angular", "Flutter", "PWA / iPhone UX", "RTL layouts"] },
+      { id: "data", name: "Data engineering", items: ["PySpark", "Spark SQL", "Dask", "Pandas", "Delta Lake", "ClickHouse", "Metabase", "Neo4j"] },
+      { id: "integrations", name: "Integrations", items: ["WooCommerce APIs", "WordPress / PHP", "Telegram Bot API", "SMS OTP", "Exchange-rate feeds", "Confluence webhooks"] },
+      { id: "devops", name: "DevOps", items: ["Docker / Compose", "systemd", "Nginx & TLS", "Linux servers", "Backups", "Git"] },
+    ],
+  },
+
+  projects: {
+    title: "Projects",
+    intro: "Each card is a trial I took on. Open one to see the problem, what I built and the stack.",
+    privateCode: "Private client code",
+    open: "Open",
+    play: "Play the demo",
+    problem: "The problem",
+    built: "What I built",
+    stack: "Stack",
+    links: "Links",
+    close: "Close",
+    demoTitle: "Playable demo (Persian)",
+    items: {
+      "pol-vazhe": {
+        title: "Pol Vazhe (پل‌واژه)",
+        client: "My own product · Android",
+        period: "2026",
+        summary: "A Persian word-bridge puzzle set in Rostam's Seven Khans: turn one word into another, one letter at a time.",
+        problem: "Persian players had few polished, offline word games built for their language and script.",
+        highlights: [
+          "Designed the game end to end: word-bridge engine in pure Dart, par-based 3-star scoring, hints, word bag, daily challenge and a daily Wordle.",
+          "Seven-khan story mode with unlockable illustrated story pages, coin economy and in-app purchases through Cafe Bazaar.",
+          "Persian-first RTL UI with its own design system, runs offline on low-end Android phones.",
+          "Published on Cafe Bazaar and Myket, with a dependency-free SEO landing site and the web demo you can play here.",
+        ],
+      },
+      "connection-management": {
+        title: "Connection Management",
+        client: "Connection Holding · gadget importer",
+        period: "Oct 2026 – now",
+        summary: "Warehouse, CRM and accounting platform that staff run from their phones, synced two ways with the online shop.",
+        problem: "Stock, shipments, sales and money were tracked across spreadsheets and chat messages, and the WooCommerce shop was disconnected from the warehouse.",
+        highlights: [
+          "Multi-warehouse inventory with an auditable ledger: stock can never go negative and a double tap is applied once.",
+          "Invoices from draft to paid with gap-free numbering, Yuan/Toman currencies, tax and shipping; issuing deducts stock in one locked transaction.",
+          "Shipment pipeline with per-status checklists, CRM, purchases, expenses, moving-average cost and a monthly profit & loss report.",
+          "Two-way WooCommerce sync: website orders become CRM invoices, and prices stay in sync with the CRM winning on conflict.",
+          "~19k lines, 147 tests, 19 migrations. In production since October 2026.",
+        ],
+      },
+      "ai-support-agents": {
+        title: "AI Customer-Support Agents",
+        client: "Iran Printer & Connection Holding",
+        period: "Sep – Dec 2026",
+        summary: "LLM assistants on two store websites and Telegram that answer from the live catalogue and never invent prices.",
+        problem: "Customers asked the same product, price and stock questions all day, and staff answered them by hand.",
+        highlights: [
+          "A one-script chat bubble for WordPress that goes full-screen on mobile and matches each brand.",
+          "The agent answers from the live catalogue; a search tool takes over when the catalogue is too big for the prompt.",
+          "Honest degradation: if the stock source is down, it still helps but refuses to guess prices or stock.",
+          "7-day conversation memory in PostgreSQL and an authenticated admin panel to review chats.",
+          "A Telegram bot reuses the same agent unchanged, with a least-privilege database role (30 tests).",
+        ],
+      },
+      "price-tracker": {
+        title: "AI Competitor Price Tracker",
+        client: "Iran Printer",
+        period: "Nov 2026",
+        summary: "Shows every competitor's price for every product; AI finds the matching page and checks it's an exact match.",
+        problem: "Checking competitor prices meant opening dozens of shops by hand, product by product.",
+        highlights: [
+          "For each product and competitor: site search, then sitemap, then AI price extraction with exact-match verification.",
+          "Market discovery searches the Persian web for new shops and adds a competitor in one click.",
+          "Resumable bulk runs with parallel workers, Excel export and per-feature API keys for cost tracking.",
+          "Admin-only JWT sessions and SSRF-safe URL checks. 46 tests.",
+        ],
+      },
+      storefront: {
+        title: "Connection Holding Storefront",
+        client: "Connection Holding",
+        period: "Sep – Dec 2026",
+        summary: "Rebuilt WooCommerce shop with SMS login, an Iran-specific checkout and a hand-coded cinematic homepage.",
+        problem: "The shop had been compromised, was slow, and its checkout didn't fit Iranian customers.",
+        highlights: [
+          "Removed malicious plugins and rogue admins, fixed a PHP-version outage and restored page caching.",
+          "Phone-number sign-up with SMS one-time codes and a checkout built for Iranian addresses.",
+          "A re-runnable publisher script that published 17 products and 17 SEO articles.",
+          "Pre-sale products, homepage tabs and a scroll-reactive canvas animation, all hand-coded.",
+        ],
+      },
+      "filament-warehouse": {
+        title: "Filament Warehouse & Poster Generator",
+        client: "Iran Printer · 3D printing retailer",
+        period: "Oct 2026",
+        summary: "A Persian mobile app for filament stock that also makes the daily price poster the sales team used to design by hand.",
+        problem: "Stock lived in notes, and every morning someone redesigned the 'available colours' poster by hand.",
+        highlights: [
+          "Shipments by brand, material and colour with a shared colour library, including dual-colour spools.",
+          "Sales with buyer autocomplete and multi-colour orders, validated so stock can't be oversold.",
+          "Generates a 2508×2508 poster from live stock and shares it straight to WhatsApp or Telegram.",
+        ],
+      },
+      "knowledge-retrieval": {
+        title: "Enterprise Knowledge Retrieval",
+        client: "Bade Saba",
+        period: "2025 – 2026",
+        summary: "Semantic search over 6,000+ Confluence documents for 100+ employees, on self-hosted LLMs.",
+        problem: "Company knowledge was spread across thousands of pages that nobody could search well, especially in Persian.",
+        highlights: [
+          "Real-time sync from Confluence by webhooks into MongoDB.",
+          "Self-hosted LLMs and embedding models on GPUs via Ollama, benchmarked on Persian content.",
+          "Qdrant hybrid (dense + keyword) retrieval and a Neo4j graph of related documents.",
+        ],
+      },
+      "resume-and-pipelines": {
+        title: "Agentic HR Screening & Data Pipelines",
+        client: "Bade Saba",
+        period: "2025 – 2026",
+        summary: "A multi-stage GenAI workflow that ranks job candidates, and pipelines moving millions of records a day.",
+        problem: "HR screened resumes by hand, and product teams had no reliable view of user behaviour.",
+        highlights: [
+          "Agentic pipeline: extraction → competency scoring → validation → ranking, with a Streamlit dashboard.",
+          "Refactored a monolithic agent into a modular multi-agent framework.",
+          "PySpark ingestion of 7–12M logs a day with checkpointed backfills on Delta Lake and MinIO.",
+          "25M-record ETL into ClickHouse feeding 5+ Metabase dashboards.",
+        ],
+      },
+    } as Record<string, { title: string; client: string; period: string; summary: string; problem: string; highlights: string[] }>,
+  },
+
+  contact: {
+    title: "Contact",
+    intro: "Building something with AI, or need messy operations turned into software? I'd love to hear about it.",
+    email: "Email",
+    phone: "Phone",
+    telegram: "Telegram",
+    linkedin: "LinkedIn",
+    github: "GitHub",
+    cv: "Download CV (PDF)",
+    location: "Based in Iran · open to remote work",
+  },
+};
+
+export type Dict = typeof en;
+export default en;
